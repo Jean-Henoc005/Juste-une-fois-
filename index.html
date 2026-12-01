@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="terracotta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ed">
+<title>Un petit bouquet pour toi</title>
+
+<style>
+/* =========================================================
+   1. STYLES (THÈMES) : chaque thème ne change que des variables.
+      Pour créer le tien : copie un bloc [data-theme="..."] et change les valeurs.
+   ========================================================= */
+
+/* ---- Style 1 : « Terracotta » — crème chaud, terracotta, serif sobre ---- */
+:root, [data-theme="terracotta"]{
+  --bg:#f5f4ed; --halo:#fbfaf5;
+  --zone:#ece9dd;                 /* fond du jardin */
+  --carte:#fbfaf5; --carte-bord:#e3e0d3;
+  --texte:#141413; --doux:#6f6d66; --petit:#b5573a;
+  --btn1-bg:#141413; --btn1-txt:#f5f4ed;                 /* bouton principal */
+  --btn2-bg:#d97757; --btn2-txt:#ffffff;                 /* bouton « oui » */
+  --btn3-bg:transparent; --btn3-txt:#141413; --btn3-ring:#cfccbd; /* bouton discret */
+  --lien:#b5573a; --focus:#d97757;
+  --sol:rgba(122,139,111,.28); --tige:#7a8b6f; --feuille:#97a88b; --coeur:#e3b866;
+  --p1:#d97757; --p2:#e8a98c; --p3:#f0c9b3; --p4:#cc785c; --p5:#e3b866; --p6:#f4d9c6;
+  --titre:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --corps:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r-btn:14px; --r-carte:18px; --r-jardin:20px; --poids-titre:500;
+  --deco:none;
+}
+/* ---- Style 2 : « Jardin » — sauge et pastels (le premier essai) ---- */
+[data-theme="jardin"]{
+  --bg:#fbf4e6; --halo:#fff9ee; --zone:#f5e9d2;
+  --carte:#ffffff; --carte-bord:#f5e9d2;
+  --texte:#4a4036; --doux:#7b6e60; --petit:#5e7a62;
+  --btn1-bg:#5e7a62; --btn1-txt:#ffffff;
+  --btn2-bg:linear-gradient(135deg,#f2a9b6,#f6c09b); --btn2-txt:#5a3b3b;
+  --btn3-bg:#ffffff; --btn3-txt:#5e7a62; --btn3-ring:#8aa58a;
+  --lien:#5e7a62; --focus:#8aa58a;
+  --sol:rgba(138,165,138,.35); --tige:#8aa58a; --feuille:#a3bba3; --coeur:#e8c26a;
+  --p1:#f2b8c0; --p2:#f6c9a7; --p3:#f7d6dc; --p4:#e8c26a; --p5:#f4a9a0; --p6:#fbe3b8;
+  --titre:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --corps:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r-btn:999px; --r-carte:24px; --r-jardin:28px; --poids-titre:500;
+}
+/* ---- Style « Aquarelle » — taches de couleur douces, prune et rose ---- */
+[data-theme="aquarelle"]{
+  --bg:#fbf4f6; --halo:#fffafb; --zone:rgba(255,255,255,.55);
+  --deco:radial-gradient(60% 38% at 12% 8%,rgba(246,185,200,.6),transparent 70%),
+         radial-gradient(55% 38% at 92% 28%,rgba(185,205,245,.6),transparent 70%),
+         radial-gradient(65% 40% at 25% 96%,rgba(250,215,165,.6),transparent 70%);
+  --carte:rgba(255,255,255,.75); --carte-bord:#f0dfe6;
+  --texte:#3b3550; --doux:#6d6685; --petit:#7a5aa6;
+  --btn1-bg:#7a5aa6; --btn1-txt:#ffffff;
+  --btn2-bg:linear-gradient(135deg,#f08fb0,#f5b88f); --btn2-txt:#ffffff;
+  --btn3-bg:rgba(255,255,255,.7); --btn3-txt:#5b4580; --btn3-ring:#cdbfe3;
+  --lien:#7a5aa6; --focus:#9b7cc8;
+  --sol:rgba(140,170,200,.3); --tige:#7fa59a; --feuille:#a5c7bc; --coeur:#f7d27a;
+  --p1:#f08fb0; --p2:#b9a3e6; --p3:#9ec5f0; --p4:#f5b88f; --p5:#f7d27a; --p6:#f6c1d6;
+  --titre:ui-serif,"Iowan Old Style",Georgia,serif;
+  --corps:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --r-btn:999px; --r-carte:26px; --r-jardin:30px; --poids-titre:400;
+}
+/* ---- Style « Polaroïd » — nostalgie douce : vieux papier, cadre photo, écriture manuscrite ---- */
+[data-theme="polaroid"]{
+  --bg:#efe6d4; --halo:#f7f0e2;
+  --deco:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(140,100,50,.2));
+  --zone:#f9f4e8; --carte:#fffdf7; --carte-bord:#e0d3b8;
+  --texte:#3d342b; --doux:#6e6252; --petit:#b4533c;
+  --btn1-bg:#3d342b; --btn1-txt:#f7f0e2;
+  --btn2-bg:#b4533c; --btn2-txt:#fffdf7;
+  --btn3-bg:transparent; --btn3-txt:#3d342b; --btn3-ring:#bfae8f;
+  --lien:#b4533c; --focus:#b4533c;
+  --sol:rgba(120,140,95,.28); --tige:#78905f; --feuille:#97ad80; --coeur:#d9a441;
+  --p1:#d9685a; --p2:#e8a05a; --p3:#e9c46a; --p4:#c98b9b; --p5:#f0b79a; --p6:#d98c6a;
+  --titre:"Bradley Hand","Segoe Print","Marker Felt","Chalkboard SE","Comic Neue",cursive;
+  --corps:ui-serif,Georgia,serif;
+  --r-btn:6px; --r-carte:6px; --r-jardin:3px; --poids-titre:600;
+  --jardin-ombre:0 0 0 12px #fffdf7,0 26px 0 12px #fffdf7,0 18px 34px -6px rgba(80,55,25,.45);
+  --jardin-rot:-1.6deg; --jardin-marge:34px;
+}
+/* ---- Style « Souvenir » — mélange Polaroïd + Aquarelle : taches de couleur, cadre photo, écriture manuscrite ---- */
+[data-theme="souvenir"]{
+  --bg:#f8f0e6; --halo:#fffaf2;
+  --deco:radial-gradient(60% 36% at 10% 6%,rgba(246,176,196,.55),transparent 70%),
+         radial-gradient(55% 36% at 94% 30%,rgba(180,203,245,.55),transparent 70%),
+         radial-gradient(65% 40% at 22% 98%,rgba(250,208,160,.6),transparent 70%),
+         radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(140,100,50,.16));
+  --zone:#fffaf0; --carte:rgba(255,253,247,.88); --carte-bord:#eadcc6;
+  --texte:#3d3550; --doux:#6b6280; --petit:#9a5a86;
+  --btn1-bg:#6f5496; --btn1-txt:#ffffff;
+  --btn2-bg:linear-gradient(135deg,#f08fb0,#f5b88f); --btn2-txt:#4a2438;
+  --btn3-bg:rgba(255,253,247,.7); --btn3-txt:#4a3f5c; --btn3-ring:#cdbfa6;
+  --lien:#8a5aa0; --focus:#9b7cc8;
+  --sol:rgba(127,160,138,.3); --tige:#7fa08a; --feuille:#a5c7b5; --coeur:#f3cf7a;
+  --p1:#f08fb0; --p2:#b9a3e6; --p3:#9ec5f0; --p4:#f5b88f; --p5:#f7d27a; --p6:#f6c1d6;
+  --titre:"Bradley Hand","Segoe Print","Marker Felt","Chalkboard SE","Comic Neue",cursive;
+  --corps:ui-serif,Georgia,serif;
+  --r-btn:18px; --r-carte:10px; --r-jardin:3px; --poids-titre:600;
+  --jardin-ombre:0 0 0 12px #fffdf7,0 26px 0 12px #fffdf7,0 18px 34px -6px rgba(80,55,25,.4);
+  --jardin-rot:-1.6deg; --jardin-marge:34px;
+}
+/* ---- Style 3 : « Nuit douce » — sombre et chaleureux ---- */
+[data-theme="nuit"]{
+  --bg:#1d1916; --halo:#2a231e; --zone:#2a2420;
+  --carte:#2a2420; --carte-bord:#3a312b;
+  --texte:#f3ece2; --doux:#b9ad9f; --petit:#f0a58a;
+  --btn1-bg:#f3ece2; --btn1-txt:#1d1916;
+  --btn2-bg:#f0a58a; --btn2-txt:#2a1710;
+  --btn3-bg:transparent; --btn3-txt:#f3ece2; --btn3-ring:#5a4d44;
+  --lien:#f0a58a; --focus:#f0a58a;
+  --sol:rgba(150,170,130,.22); --tige:#8da07a; --feuille:#6f8460; --coeur:#f2cf7a;
+  --p1:#f0a58a; --p2:#f4c1d0; --p3:#f7dca8; --p4:#c9b6f0; --p5:#ffd0b8; --p6:#e8b4c8;
+  --titre:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --corps:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r-btn:14px; --r-carte:18px; --r-jardin:20px; --poids-titre:500;
+}
+/* ---- Style 4 : « Soleil » — franc, coloré, rond ---- */
+[data-theme="soleil"]{
+  --bg:#fff3c4; --halo:#fff9de; --zone:#ffe48a;
+  --carte:#ffffff; --carte-bord:#ffd95c;
+  --texte:#23332f; --doux:#4d625c; --petit:#d8493b;
+  --btn1-bg:#23332f; --btn1-txt:#fff3c4;
+  --btn2-bg:#ff6f5e; --btn2-txt:#ffffff;
+  --btn3-bg:#ffffff; --btn3-txt:#23332f; --btn3-ring:#23332f;
+  --lien:#d8493b; --focus:#ff6f5e;
+  --sol:rgba(43,111,106,.25); --tige:#2b6f6a; --feuille:#3c8f88; --coeur:#23332f;
+  --p1:#ff6f5e; --p2:#ff9fb0; --p3:#ffffff; --p4:#b69cff; --p5:#ff9f43; --p6:#ffd1dc;
+  --titre:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --corps:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --r-btn:999px; --r-carte:28px; --r-jardin:32px; --poids-titre:800;
+}
+
+/* =========================================================
+   2. BASES
+   ========================================================= */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);transition:background-color .4s ease}
+body{
+  min-height:100dvh;
+  background:transparent;
+  color:var(--texte);
+  font-family:var(--corps);
+  line-height:1.5;
+  overflow-x:hidden;
+  transition:background-color .4s ease,color .4s ease;
+}
+/* Fond d'écran : une couche fixe qui couvre l'écran, sans jonction ni répétition au défilement */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:var(--deco),radial-gradient(120% 60% at 50% 0%,var(--halo) 0%,transparent 60%),var(--bg);
+  transition:background-color .4s ease;
+}
+.app{
+  position:relative;z-index:1;
+  min-height:100dvh;max-width:480px;margin:0 auto;
+  padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;justify-content:center;gap:20px;
+}
+
+/* Logo fleur (en haut, discret) */
+.logo{display:flex;justify-content:center;margin-bottom:2px}
+.logo svg{width:44px;height:44px;animation:tourne 28s linear infinite;will-change:transform}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* =========================================================
+   3. SCÈNES : une seule visible à la fois
+   ========================================================= */
+.scene{display:none;flex-direction:column;gap:18px;text-align:center;animation:entree .7s ease both}
+.scene.active{display:flex}
+@keyframes entree{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.petit{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--petit);font-weight:600}
+h1,h2{
+  font-family:var(--titre);font-weight:var(--poids-titre);
+  font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.15;letter-spacing:-.01em;
+}
+h1 em,h2 em{color:var(--petit);font-style:italic}
+.texte{
+  font-family:var(--titre);font-size:1.1rem;color:var(--doux);
+  max-width:34ch;margin:0 auto;
+}
+[data-theme="soleil"] .texte{font-family:var(--corps);font-weight:500}
+[data-theme="polaroid"] .texte,[data-theme="polaroid"] .reponse p,[data-theme="souvenir"] .texte,[data-theme="souvenir"] .reponse p{font-family:var(--corps)}
+[data-theme="polaroid"] h1,[data-theme="polaroid"] h2,[data-theme="souvenir"] h1,[data-theme="souvenir"] h2{font-size:clamp(2.1rem,9vw,2.8rem)}
+
+/* =========================================================
+   4. BOUTONS
+   ========================================================= */
+.btn{
+  appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:1rem;
+  padding:15px 26px;border-radius:var(--r-btn);
+  background:var(--btn1-bg);color:var(--btn1-txt);
+  transition:transform .2s ease,opacity .3s ease,filter .2s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.05)}
+.btn.rose{background:var(--btn2-bg);color:var(--btn2-txt)}
+.btn.doux{background:var(--btn3-bg);color:var(--btn3-txt);box-shadow:inset 0 0 0 1.5px var(--btn3-ring)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.lien{
+  background:none;border:0;cursor:pointer;font:inherit;color:var(--lien);
+  text-decoration:underline;text-underline-offset:3px;padding:6px;
+}
+.ligne-btn{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:6px}
+.ligne-btn .btn{width:100%;max-width:320px}
+
+/* =========================================================
+   5. LE JARDIN (scène 2)
+   ========================================================= */
+.jardin{
+  position:relative;height:min(46dvh,360px);border-radius:var(--r-jardin);
+  background:linear-gradient(to top,var(--sol) 0,transparent 24%),var(--zone);
+  overflow:hidden;touch-action:manipulation;cursor:pointer;
+  user-select:none;-webkit-user-select:none;
+  transition:background-color .4s ease;
+  transform:rotate(var(--jardin-rot,0deg));
+  box-shadow:var(--jardin-ombre,none);
+  margin-bottom:var(--jardin-marge,0);
+}
+.jardin .invite{
+  position:absolute;inset:0;display:grid;place-items:center;padding:0 30px;
+  font-family:var(--titre);font-style:italic;color:var(--doux);
+  transition:opacity .5s ease;pointer-events:none;
+}
+.jardin.plein .invite{opacity:0}
+.fleur{
+  position:absolute;transform-origin:50% 100%;
+  animation:eclore .9s cubic-bezier(.2,1.5,.4,1) both;
+  pointer-events:none;will-change:transform;
+}
+.fleur svg{
+  width:100%;height:100%;overflow:visible;transform-origin:50% 100%;
+  animation:balance 5s ease-in-out 1s infinite alternate;
+}
+@keyframes eclore{0%{transform:scale(0) rotate(-18deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes balance{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+.mot-fleurs{min-height:3.4em;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
+.mot-fleurs.visible{opacity:1;transform:none}
+
+/* =========================================================
+   6. RÉPONSES (scène 3)
+   ========================================================= */
+.reponse{
+  display:none;background:var(--carte);border:1px solid var(--carte-bord);
+  border-radius:var(--r-carte);padding:22px 20px;text-align:center;
+  animation:entree .6s ease both;
+}
+.reponse.visible{display:block}
+.reponse p{font-family:var(--titre);font-size:1.08rem;margin-bottom:14px}
+[data-theme="soleil"] .reponse p{font-family:var(--corps);font-weight:500}
+.reponse textarea{
+  width:100%;min-height:84px;resize:vertical;
+  border:1.5px solid var(--carte-bord);border-radius:calc(var(--r-carte) - 6px);
+  background:var(--bg);padding:12px 14px;font:inherit;color:var(--texte);margin-bottom:14px;
+}
+.reponse textarea:focus{outline:2px solid var(--focus);outline-offset:1px}
+.reponse .ligne-btn{margin-top:0}
+.confirmation{font-size:.85rem;color:var(--petit);min-height:1.2em;margin-top:8px}
+
+/* =========================================================
+   7. DÉCOR : pétales qui tombent (transform seulement = léger)
+   ========================================================= */
+.petales{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petale{
+  position:absolute;top:-30px;width:14px;height:18px;border-radius:60% 40% 60% 40%;
+  opacity:.5;animation:chute linear infinite;will-change:transform;
+}
+@keyframes chute{to{transform:translate3d(var(--dx),110dvh,0) rotate(540deg)}}
+
+/* =========================================================
+   7 bis. BOUTON MUSIQUE (en haut à droite)
+   ========================================================= */
+.son{
+  position:fixed;z-index:6;top:max(12px,env(safe-area-inset-top));right:12px;
+  width:42px;height:42px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--carte-bord);background:var(--carte);color:var(--petit);
+  font-size:1.15rem;line-height:1;display:grid;place-items:center;
+  transition:opacity .3s ease,transform .2s ease;
+}
+.son:active{transform:scale(.94)}
+.son.coupe{opacity:.55;color:var(--doux)}
+.son.coupe::after{
+  content:"";position:absolute;width:24px;height:2px;background:var(--doux);
+  transform:rotate(-45deg);border-radius:2px;
+}
+.son.invite-son{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,119,87,.0)}50%{box-shadow:0 0 0 8px rgba(217,119,87,.18)}}
+
+/* =========================================================
+   8. SÉLECTEUR DE STYLE (pour comparer ; masquable via CONFIG)
+   ========================================================= */
+.styles{
+  max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;
+  position:fixed;z-index:5;left:50%;bottom:max(10px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);display:flex;gap:4px;padding:5px;
+  background:var(--carte);border:1px solid var(--carte-bord);border-radius:999px;
+  box-shadow:0 8px 24px -12px rgba(0,0,0,.35);
+}
+.styles button{
+  border:0;background:none;cursor:pointer;font:inherit;font-size:.78rem;font-weight:600;
+  color:var(--doux);padding:7px 11px;border-radius:999px;white-space:nowrap;
+}
+.styles button.actif{background:var(--btn1-bg);color:var(--btn1-txt)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .petales{display:none}
+}
+</style>
+</head>
+
+<body>
+<div class="petales" id="petales" aria-hidden="true"></div>
+
+<main class="app">
+
+  <!-- Logo fleur : 8 pétales + cœur, couleurs reprises du style choisi -->
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" id="logoFleur"></svg>
+  </div>
+
+  <!-- ===================== SCÈNE 1 : ACCROCHE ===================== -->
+  <section class="scene active" id="scene1">
+    <p class="petit">pour <span data-prenom>Mikaëla</span></p>
+    <!-- ✏️ Titre et texte d'ouverture -->
+    <h1>Coucou <em data-prenom>Mikaëla</em> 🌿</h1>
+    <p class="texte">On a passé de bons moments, et ça me ferait plaisir qu’on se revoie pour discuter et passer un moment sympa.</p>
+    <!-- 🎂 Visible uniquement le jour de l'anniversaire (voir CONFIG.anniversaire) -->
+    <p class="texte" id="anniv" hidden>Et joyeux anniversaire ! 🎂</p>
+    <div class="ligne-btn">
+      <button class="btn" data-next="scene2">Je t’écoute</button>
+    </div>
+  </section>
+
+  <!-- ===================== SCÈNE 2 : FLEURS ===================== -->
+  <section class="scene" id="scene2">
+    <p class="petit">un petit clin d’œil</p>
+    <h2>Un bouquet <em>pour toi</em></h2>
+    <p class="texte">Touche le jardin pour faire éclore des fleurs.</p>
+
+    <div class="jardin" id="jardin" role="button" tabindex="0" aria-label="Touche pour faire éclore une fleur">
+      <div class="invite">Touche ici pour planter une fleur</div>
+    </div>
+
+    <!-- ✏️ Phrase qui apparaît quand il y a assez de fleurs -->
+    <p class="texte mot-fleurs" id="motFleurs">
+      Version numérique : pas d’allergie, pas de pétales sur le tapis, et elles ne fanent pas. 🌸
+    </p>
+
+    <div class="ligne-btn">
+      <button class="btn doux" id="btnPlus">Encore des fleurs</button>
+      <button class="btn" id="btnSuite" data-next="scene3" disabled>Et du coup ?</button>
+    </div>
+  </section>
+
+  <!-- ===================== SCÈNE 3 : PROPOSITION ===================== -->
+  <section class="scene" id="scene3">
+    <p class="petit">sans pression</p>
+    <h2>On se voit <em>un de ces quatre</em> ?</h2>
+    <p class="texte">Un café, une balade ou un goûter, pour discuter et rigoler un peu. Sans pression.</p>
+
+    <div class="ligne-btn" id="choix">
+      <button class="btn rose" id="btnOui">Carrément, on regarde quand</button>
+      <button class="btn doux" id="btnHmm">Hmm, laisse-moi réfléchir…</button>
+    </div>
+
+    <!-- Réponse « oui » -->
+    <div class="reponse" id="repOui">
+      <p>Super, ça me fait plaisir ! 🌼 Si tu veux, dis-moi quand tu es dispo :</p>
+      <textarea id="dispo" placeholder="Optionnel : ex. samedi après-midi, ou mercredi soir…"></textarea>
+      <div class="ligne-btn">
+        <button class="btn rose" id="btnEnvoyer">Envoyer un petit message</button>
+        <button class="btn doux" id="btnCopier">Copier le message</button>
+      </div>
+      <p class="confirmation" id="confirmation" aria-live="polite"></p>
+    </div>
+
+    <!-- Réponse « je réfléchis » -->
+    <div class="reponse" id="repHmm">
+      <p>Aucun souci, prends ton temps. Le bouton ne s’est pas enfui, tu as vu ? 😌<br>Les fleurs t’attendent, elles ne fanent pas.</p>
+      <button class="lien" id="btnRetour">Finalement, si ! 🌷</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Musique d'ambiance (démarre au premier clic sur « Je t'écoute ») -->
+<button class="son coupe invite-son" id="btnSon" aria-label="Activer ou couper la musique" title="Musique">♪</button>
+
+
+<!-- Sélecteur de style (mets afficherChoixStyle à false dans CONFIG pour le cacher) -->
+<nav class="styles" id="styles" aria-label="Choisir un style"></nav>
+
+<script>
+/* =========================================================
+   CONFIGURATION : tout ce que tu peux personnaliser est ici
+   ========================================================= */
+const CONFIG = {
+  // 🙋 Prénom affiché sur la page
+  prenom: "Mikaëla",
+
+  // 🎂 Date d'anniversaire : ce jour-là (sur le téléphone de la personne), la page ajoute
+  //    « Joyeux anniversaire ! ». Pour la prévisualiser : fichier.html?anniv=1
+  anniversaire: { jour: 2, mois: 12 },
+
+  // 🎨 Style affiché au départ : "souvenir" (Polaroïd + Aquarelle), "terracotta", "jardin", "aquarelle", "polaroid", "nuit" ou "soleil"
+  //    (on peut aussi forcer via l'adresse : fichier.html?style=nuit)
+  styleParDefaut: "souvenir",
+
+  // 👀 Montre la barre pour comparer les styles. Mets false avant d'envoyer à Mikaëla.
+  afficherChoixStyle: false,
+
+  // 💬 Où elle te répond : "snap", "instagram", "partage" (menu Partager du téléphone),
+  //    "whatsapp" ou "sms" (ces deux-là demandent ton numéro)
+  canal: "snap",
+
+  // 👻 Ton pseudo Snapchat (sans @) et/ou Instagram (sans @).
+  //    Le message est copié, puis ta page s'ouvre : il ne lui reste qu'à le coller.
+  pseudoSnap: "jeanhenoc2020",
+  pseudoInstagram: "",
+
+  // 📱 Seulement pour "whatsapp" / "sms" : numéro au format international sans « + »
+  //    ni espaces (ex. "33612345678").
+  numero: "",
+
+  // ✉️ Message envoyé. {dispo} est remplacé par ce qu'elle écrit (ou une phrase par défaut).
+  message: "Coucou ! J'ai vu ton petit bouquet 🌼 Carrément partante pour un café, une balade ou un goûter. {dispo}",
+
+  // 🎵 Musique d'ambiance : une petite pièce de piano/boîte à musique composée pour cette page
+  //    et jouée directement par le navigateur (aucun fichier, aucune connexion nécessaire).
+  //    Atmosphère : calme, un peu nostalgique, qui s'éclaircit doucement comme un lever de jour.
+  musique: true,
+  musiqueVolume: 0.8,   // 0 (muet) à 1 ; 0.6–0.9 = fond sonore audible mais doux
+  musiqueTempo: 56,     // battements par minute : plus bas = plus lent et apaisant
+
+  fleursPourContinuer: 5,   // 🌸 fleurs nécessaires pour débloquer « Et du coup ? »
+  fleursMax: 36             // 🌿 maximum de fleurs à l'écran (fluidité sur mobile)
+};
+
+const STYLES = { souvenir: "Souvenir", terracotta: "Terracotta", jardin: "Jardin", aquarelle: "Aquarelle", polaroid: "Polaroïd", nuit: "Nuit", soleil: "Soleil" };
+
+/* =========================================================
+   OUTILS
+   ========================================================= */
+const $  = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const alea = (min, max) => Math.random() * (max - min) + min;
+const choisir = (l) => l[Math.floor(Math.random() * l.length)];
+const reduireAnim = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Lit une variable CSS du style courant
+const css = (nom) => getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
+const couleursPetales = () => [1,2,3,4,5,6].map((i) => css("--p" + i));
+
+/* =========================================================
+   LOGO FLEUR (8 pétales + cœur) — couleurs via les variables du style
+   ========================================================= */
+function dessinerLogo() {
+  let p = "";
+  for (let i = 0; i < 8; i++) {
+    const c = i % 2 ? "var(--p2)" : "var(--p1)";
+    p += `<ellipse cx="32" cy="14" rx="6" ry="12" style="fill:${c}" transform="rotate(${i * 45} 32 32)"/>`;
+  }
+  $("#logoFleur").innerHTML = p + `<circle cx="32" cy="32" r="7" style="fill:var(--coeur)"/>`;
+}
+
+/* =========================================================
+   STYLES : changement de thème
+   ========================================================= */
+function appliquerStyle(nom) {
+  if (!STYLES[nom]) nom = "souvenir";
+  document.documentElement.dataset.theme = nom;
+  $$("#styles button").forEach((b) => b.classList.toggle("actif", b.dataset.style === nom));
+  document.querySelector('meta[name="theme-color"]').content = css("--bg");
+
+  // Recolore les pétales qui tombent
+  const cols = couleursPetales();
+  $$(".petale").forEach((p) => (p.style.background = choisir(cols)));
+
+  // Replante quelques fleurs aux nouvelles couleurs si le jardin est ouvert
+  if (jardin.querySelector(".fleur")) {
+    jardin.querySelectorAll(".fleur").forEach((f) => f.remove());
+    const n = Math.min(nbFleurs, 6);
+    for (let i = 0; i < n; i++) planter();
+  }
+}
+
+(function initStyles() {
+  const nav = $("#styles");
+  if (!CONFIG.afficherChoixStyle) { nav.remove(); return; }
+  Object.entries(STYLES).forEach(([cle, nom]) => {
+    const b = document.createElement("button");
+    b.textContent = nom; b.dataset.style = cle;
+    b.addEventListener("click", () => appliquerStyle(cle));
+    nav.appendChild(b);
+  });
+})();
+
+/* =========================================================
+   NAVIGATION ENTRE LES SCÈNES
+   ========================================================= */
+function aller(id) {
+  $$(".scene").forEach((s) => s.classList.remove("active"));
+  $("#" + id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (id === "scene2") setTimeout(() => { for (let i = 0; i < 2; i++) setTimeout(() => planter(), 350 * i); }, 500);
+}
+$$("[data-next]").forEach((b) => b.addEventListener("click", () => aller(b.dataset.next)));
+
+/* =========================================================
+   FLEURS
+   ========================================================= */
+let nbFleurs = 0;
+const jardin = $("#jardin");
+
+function svgFleur(couleur) {
+  let petales = "";
+  for (let i = 0; i < 6; i++) {
+    petales += `<ellipse cx="50" cy="22" rx="10" ry="19" fill="${couleur}" transform="rotate(${i * 60} 50 42)" opacity=".95"/>`;
+  }
+  return `
+  <svg viewBox="0 0 100 140" aria-hidden="true">
+    <path d="M50 142 C48 110 52 80 50 52" style="stroke:var(--tige)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M50 108 C70 104 80 92 82 82 C66 82 54 92 50 108Z" style="fill:var(--feuille)"/>
+    ${petales}
+    <circle cx="50" cy="42" r="9" style="fill:var(--coeur)"/>
+    <circle cx="47" cy="39" r="2.4" fill="#fff" opacity=".6"/>
+  </svg>`;
+}
+
+// Plante une fleur : (x, y) = le pied de la tige dans le jardin
+function planter(x, y) {
+  const r = jardin.getBoundingClientRect();
+  if (x === undefined) x = alea(30, Math.max(40, r.width - 30));
+  if (y === undefined) y = alea(r.height * 0.55, r.height - 8);
+
+  const largeur = alea(54, 88), hauteur = largeur * 1.4;
+  const f = document.createElement("div");
+  f.className = "fleur";
+  f.style.cssText = `width:${largeur}px;height:${hauteur}px;left:${x - largeur / 2}px;top:${y - hauteur}px`;
+  f.innerHTML = svgFleur(choisir(couleursPetales()));
+  f.firstElementChild.style.animationDelay = alea(0.6, 2.4).toFixed(2) + "s";
+
+  jardin.appendChild(f);
+  jardin.classList.add("plein");
+  nbFleurs++;
+
+  const toutes = jardin.querySelectorAll(".fleur");
+  if (toutes.length > CONFIG.fleursMax) toutes[0].remove();
+
+  if (nbFleurs >= CONFIG.fleursPourContinuer) {
+    $("#motFleurs").classList.add("visible");
+    $("#btnSuite").disabled = false;
+  }
+}
+jardin.addEventListener("pointerdown", (e) => {
+  const r = jardin.getBoundingClientRect();
+  planter(e.clientX - r.left, e.clientY - r.top);
+});
+jardin.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); planter(); }
+});
+$("#btnPlus").addEventListener("click", () => {
+  for (let i = 0; i < 3; i++) setTimeout(() => planter(), 160 * i);
+});
+
+/* =========================================================
+   SCÈNE 3 : RÉPONSES
+   ========================================================= */
+const repOui = $("#repOui"), repHmm = $("#repHmm");
+function montrer(el, autre) {
+  autre.classList.remove("visible");
+  el.classList.add("visible");
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("#btnOui").addEventListener("click", () => montrer(repOui, repHmm));
+$("#btnHmm").addEventListener("click", () => montrer(repHmm, repOui));  // le bouton ne bouge pas 😌
+$("#btnRetour").addEventListener("click", () => montrer(repOui, repHmm));
+
+function construireMessage() {
+  const dispo = $("#dispo").value.trim();
+  const t = dispo ? "Mes dispos : " + dispo : "Dis-moi quand ça t'arrange !";
+  return CONFIG.message.replace("{dispo}", t).trim();
+}
+const dire = (txt) => ($("#confirmation").textContent = txt);
+
+async function copier(texte) {
+  try { await navigator.clipboard.writeText(texte); return true; }
+  catch (_) {
+    const t = document.createElement("textarea");
+    t.value = texte; t.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+    t.remove(); return ok;
+  }
+}
+$("#btnCopier").addEventListener("click", async () => {
+  const ok = await copier(construireMessage());
+  dire(ok ? "Message copié, il n'y a plus qu'à le coller 🌿" : "Impossible de copier, sélectionne le texte à la main.");
+});
+$("#btnEnvoyer").addEventListener("click", async () => {
+  const msg = construireMessage(), enc = encodeURIComponent(msg);
+
+  // Snapchat / Instagram : ces applis n'acceptent pas de texte pré-rempli.
+  // On copie donc le message, puis on ouvre ta page pour qu'elle n'ait plus qu'à coller.
+  const liens = {
+    snap: CONFIG.pseudoSnap && `https://www.snapchat.com/add/${encodeURIComponent(CONFIG.pseudoSnap)}`,
+    instagram: CONFIG.pseudoInstagram && `https://ig.me/m/${encodeURIComponent(CONFIG.pseudoInstagram)}`
+  };
+  if (liens[CONFIG.canal]) {
+    const ok = await copier(msg);
+    dire(ok ? "Message copié, colle-le dans la discussion 🌼" : "Ouvre la discussion et écris-lui 🌼");
+    setTimeout(() => { window.location.href = liens[CONFIG.canal]; }, 900);
+    return;
+  }
+
+  if (CONFIG.numero && (CONFIG.canal === "whatsapp" || CONFIG.canal === "sms")) {
+    window.location.href = CONFIG.canal === "sms"
+      ? `sms:+${CONFIG.numero}?&body=${enc}`
+      : `https://wa.me/${CONFIG.numero}?text=${enc}`;
+    return;
+  }
+  if (navigator.share) { try { await navigator.share({ text: msg }); return; } catch (_) {} }
+  const ok = await copier(msg);
+  dire(ok ? "Message copié, colle-le où tu veux 🌼" : "Copie le message à la main 🌼");
+});
+
+
+/* =========================================================
+   MUSIQUE D'AMBIANCE — « Premier matin » (composée pour cette page)
+   Ré majeur, 8 mesures qui tournent : D · Bm · G · Asus4→A · D · F#m · G · A.
+   Une nappe douce qui s'ouvre peu à peu (le jour qui se lève), un petit arpège de
+   boîte à musique, et une mélodie simple qui monte vers la fin de chaque boucle.
+   Démarre au premier clic (obligation des navigateurs) ; le bouton ♪ coupe / relance.
+   ========================================================= */
+const Musique = (() => {
+  const btn = $("#btnSon");
+  let ctx, master, bus, filtre, echo, minuteur, pret = false, actif = false;
+  let prochaine = 0, indice = 0;
+
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const NOMBRE_MESURES = 8;
+
+  // Accords : basse + notes de la nappe/arpège (numéros MIDI)
+  const ACCORDS = [
+    { b: 38, n: [50, 57, 64, 66] },   // Ré maj9        (D)
+    { b: 35, n: [47, 54, 57, 62] },   // Si m7          (Bm)
+    { b: 31, n: [43, 50, 54, 59] },   // Sol maj7       (G)
+    { b: 33, n: [45, 52, 57, 62] },   // La sus4        (A)
+    { b: 38, n: [50, 57, 64, 66] },   // Ré maj9        (D)
+    { b: 30, n: [42, 49, 52, 57] },   // Fa# m7         (F#m)
+    { b: 31, n: [43, 50, 54, 59] },   // Sol maj7       (G)
+    { b: 33, n: [45, 52, 57, 61] }    // La             (A)  → mène au Ré suivant
+  ];
+  // Mélodie : [croche de départ dans la mesure, note MIDI, durée en croches]
+  const MELODIE = [
+    [[0, 78, 3], [4, 81, 4]],
+    [[0, 78, 2], [2, 76, 2], [4, 74, 4]],
+    [[0, 74, 2], [2, 79, 2], [4, 83, 4]],
+    [[0, 81, 3], [4, 83, 2], [6, 81, 2]],
+    [[0, 81, 2], [2, 78, 2], [4, 83, 4]],
+    [[0, 81, 3], [4, 76, 2], [6, 78, 2]],
+    [[0, 74, 2], [2, 79, 2], [4, 81, 4]],
+    [[0, 85, 3], [4, 86, 7]]
+  ];
+
+  // Une note : oscillateur + enveloppe (attaque, puis relâchement exponentiel)
+  function note(freq, t, duree, vol, type, attaque, sortie, envoiEcho) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + attaque);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + duree);
+    o.connect(g); g.connect(sortie);
+    if (envoiEcho) g.connect(echo);
+    o.start(t); o.stop(t + duree + 0.1);
+  }
+  const jitter = () => (Math.random() - 0.5) * 0.02;           // légère "humanisation"
+  const doux = (v) => v * (0.88 + Math.random() * 0.24);
+
+  function programmerMesure(k, t0) {
+    const croche = 60 / CONFIG.musiqueTempo / 2;
+    const mesure = croche * 8;
+    const ac = ACCORDS[k];
+
+    // Basse (grave + octave au-dessus pour les petits haut-parleurs)
+    note(hz(ac.b), t0, mesure + 1.2, 0.07, "sine", 0.6, master, false);
+    note(hz(ac.b + 12), t0, mesure + 1.0, 0.03, "sine", 0.8, master, false);
+
+    // Nappe : chaque note en deux oscillateurs légèrement désaccordés, attaque lente
+    ac.n.forEach((m) => {
+      note(hz(m), t0, mesure + 1.8, 0.03, "triangle", 1.4, bus, true);
+      note(hz(m) * 1.003, t0, mesure + 1.8, 0.02, "sine", 1.4, bus, true);
+    });
+
+    // Arpège « boîte à musique » : monte et redescend dans l'accord
+    const ordre = [0, 2, 1, 3, 2, 1, 3, 2];
+    ordre.forEach((idx, e) => {
+      if (e % 2 === 1 && Math.random() < 0.18) return;          // quelques silences, pour respirer
+      note(hz(ac.n[idx] + 12), t0 + e * croche + jitter(), croche * 3.2, doux(0.05), "triangle", 0.012, master, true);
+    });
+
+    // Mélodie : son de cloche (sinus + harmonique) avec l'écho
+    MELODIE[k].forEach(([e, m, d]) => {
+      const t = t0 + e * croche + 0.01 + jitter();
+      note(hz(m), t, croche * d * 1.5 + 0.8, doux(0.075), "sine", 0.01, master, true);
+      note(hz(m) * 2, t, croche * d * 0.9 + 0.4, 0.012, "sine", 0.01, master, true);
+    });
+  }
+
+  function planifier() {
+    const mesure = 60 / CONFIG.musiqueTempo / 2 * 8;
+    while (prochaine < ctx.currentTime + 1.2) {
+      programmerMesure(indice % NOMBRE_MESURES, prochaine);
+      prochaine += mesure; indice++;
+    }
+  }
+
+  function construire() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0;
+    master.connect(ctx.destination);
+
+    // La nappe passe par un filtre qui s'ouvre lentement : le son s'éclaircit comme un jour qui se lève
+    filtre = ctx.createBiquadFilter(); filtre.type = "lowpass";
+    filtre.frequency.setValueAtTime(500, ctx.currentTime);
+    filtre.frequency.linearRampToValueAtTime(2600, ctx.currentTime + 40);
+    bus = ctx.createGain(); bus.connect(filtre); filtre.connect(master);
+
+    // Écho doux (espace) : retard + retour filtré
+    echo = ctx.createGain(); echo.gain.value = 0.4;
+    const retard = ctx.createDelay(2); retard.delayTime.value = 0.54;
+    const retour = ctx.createGain(); retour.gain.value = 0.36;
+    const adoucisseur = ctx.createBiquadFilter(); adoucisseur.type = "lowpass"; adoucisseur.frequency.value = 2400;
+    echo.connect(retard); retard.connect(adoucisseur); adoucisseur.connect(retour); retour.connect(retard);
+    adoucisseur.connect(master);
+    pret = true;
+  }
+
+  const majBouton = () => { btn.classList.toggle("coupe", !actif); btn.classList.remove("invite-son"); };
+
+  async function activer() {
+    if (!pret) construire();
+    await ctx.resume();
+    if (!minuteur) { prochaine = ctx.currentTime + 0.15; indice = 0; minuteur = setInterval(planifier, 250); }
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(CONFIG.musiqueVolume, ctx.currentTime, 2.2);    // lever de rideau en douceur
+    actif = true; majBouton();
+  }
+  function couper() {
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(0, ctx.currentTime, 0.35);
+    actif = false; majBouton();
+  }
+  return {
+    demarrer() { if (!pret) activer(); },                 // premier lancement (depuis un clic)
+    basculer() { actif ? couper() : activer(); },
+    visibilite() {                                        // pause quand l'onglet est caché
+      if (!pret) return;
+      if (document.hidden) ctx.suspend(); else if (actif) ctx.resume();
+    }
+  };
+})();
+
+if (!CONFIG.musique) $("#btnSon").remove();
+else {
+  $("#btnSon").addEventListener("click", () => Musique.basculer());
+  document.addEventListener("visibilitychange", () => Musique.visibilite());
+  document.querySelector('[data-next="scene2"]').addEventListener("click", () => Musique.demarrer());
+}
+
+/* =========================================================
+   DÉCOR + DÉMARRAGE
+   ========================================================= */
+if (!reduireAnim) {
+  const zone = $("#petales");
+  for (let i = 0; i < 9; i++) {
+    const p = document.createElement("span");
+    p.className = "petale";
+    p.style.cssText = `left:${alea(0,100)}vw;--dx:${alea(-60,60).toFixed(0)}px;` +
+      `animation-duration:${alea(14,26).toFixed(1)}s;animation-delay:${(-alea(0,24)).toFixed(1)}s;` +
+      `transform:scale(${alea(0.7,1.3).toFixed(2)})`;
+    zone.appendChild(p);
+  }
+}
+// Prénom + mode anniversaire
+$$("[data-prenom]").forEach((e) => (e.textContent = CONFIG.prenom));
+const auj = new Date();
+const estAnniv = new URLSearchParams(location.search).has("anniv") ||
+  (auj.getDate() === CONFIG.anniversaire.jour && auj.getMonth() + 1 === CONFIG.anniversaire.mois);
+if (estAnniv) {
+  $("#anniv").hidden = false;
+  $("#motFleurs").textContent = "Joyeux anniversaire en fleurs 🎂 Version numérique : pas d’allergie, pas de pétales sur le tapis, et elles ne fanent pas. 🌸";
+}
+dessinerLogo();
+appliquerStyle(new URLSearchParams(location.search).get("style") || CONFIG.styleParDefaut);
+</script>
+</body>
+</html>
